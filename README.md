@@ -1,0 +1,36 @@
+# Face Attendance With Anti-Spoofing
+
+A small, privacy-conscious starter for webcam attendance. The app detects faces with OpenCV, asks the person to move their face to prove liveness, and records a timestamped attendance event in a local CSV file.
+
+## Requirements
+
+- Python 3.10+
+- A webcam
+
+Install dependencies:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+python app.py --name "Your Name"
+```
+
+Press `q` to quit. Attendance is written to `data/attendance.csv`; no camera frames are saved.
+
+## Important limitation
+
+This is an educational baseline, not a security-grade biometric system. The liveness check is a movement challenge and can be bypassed by a sophisticated replay or 3-D attack. Production deployments should add consent, retention controls, access controls, and a tested presentation-attack-detection model.
+
+## Project layout
+
+- `app.py` — webcam application and CLI
+- `attendance.py` — CSV persistence
+- `liveness.py` — movement-based liveness challenge
+- `requirements.txt` — runtime dependencies
+- `tests/` — deterministic unit tests
