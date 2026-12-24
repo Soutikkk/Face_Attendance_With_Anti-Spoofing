@@ -27,6 +27,12 @@ Press `q` to quit. Attendance is written to `data/attendance.csv`; no camera fra
 
 This is an educational baseline, not a security-grade biometric system. The liveness check is a movement challenge and can be bypassed by a sophisticated replay or 3-D attack. Production deployments should add consent, retention controls, access controls, and a tested presentation-attack-detection model.
 
+## Privacy notes
+
+- Camera frames are processed in memory and are not written to disk by this app.
+- Attendance records contain only the supplied name and a UTC timestamp.
+- Treat `data/attendance.csv` as sensitive and protect or delete it according to your local policy.
+
 ## Project layout
 
 - `app.py` — webcam application and CLI
