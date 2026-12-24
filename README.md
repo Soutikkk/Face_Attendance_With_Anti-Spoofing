@@ -21,7 +21,7 @@ pip install -r requirements.txt
 python app.py --name "Your Name"
 ```
 
-Press `q` to quit. Attendance is written to `data/attendance.csv`; no camera frames are saved.
+Press `q` to quit. Attendance is written to `data/attendance.csv`; no camera frames are saved. Each successful liveness challenge records one event for the current run.
 
 ## Important limitation
 
