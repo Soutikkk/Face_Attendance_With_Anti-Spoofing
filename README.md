@@ -25,6 +25,8 @@ Press `q` to quit. Attendance is written to `data/attendance.csv`; no camera fra
 
 ## Important limitation
 
+If the camera does not open, try another device with `--camera 1`. On Linux, check that the current user has permission to access the webcam.
+
 This is an educational baseline, not a security-grade biometric system. The liveness check is a movement challenge and can be bypassed by a sophisticated replay or 3-D attack. Production deployments should add consent, retention controls, access controls, and a tested presentation-attack-detection model.
 
 ## Project layout
