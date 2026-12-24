@@ -9,13 +9,13 @@ from attendance import record_attendance
 from liveness import MovementChallenge
 
 
-def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.csv")) -> None:
+def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.csv"), movement_threshold: float = 0.08) -> None:
     camera = cv2.VideoCapture(camera_index)
     if not camera.isOpened():
         raise RuntimeError(f"could not open camera {camera_index}")
 
     detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    challenge = MovementChallenge()
+    challenge = MovementChallenge(threshold=movement_threshold)
     recorded = False
     try:
         while True:
@@ -44,8 +44,9 @@ def main() -> None:
     parser.add_argument("--name", required=True, help="name to record")
     parser.add_argument("--camera", type=int, default=0, help="camera device index")
     parser.add_argument("--output", type=Path, default=Path("data/attendance.csv"))
+    parser.add_argument("--movement-threshold", type=float, default=0.08, help="normalized movement needed for liveness")
     args = parser.parse_args()
-    run(args.name, args.camera, args.output)
+    run(args.name, args.camera, args.output, args.movement_threshold)
 
 
 if __name__ == "__main__":
