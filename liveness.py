@@ -13,6 +13,10 @@ class MovementChallenge:
     threshold: float = 0.08
     start_x: float | None = None
 
+    def __post_init__(self) -> None:
+        if not 0 < self.threshold <= 1:
+            raise ValueError("threshold must be greater than 0 and at most 1")
+
     def update(self, center_x: float, frame_width: int) -> bool:
         if frame_width <= 0:
             raise ValueError("frame_width must be positive")
