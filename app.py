@@ -9,7 +9,7 @@ from attendance import record_attendance
 from liveness import MovementChallenge
 
 
-def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.csv")) -> None:
+def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.csv"), min_face_size: int = 80) -> None:
     camera = cv2.VideoCapture(camera_index)
     if not camera.isOpened():
         raise RuntimeError(f"could not open camera {camera_index}")
@@ -23,7 +23,7 @@ def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.c
             if not ok:
                 break
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            faces = detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(80, 80))
+            faces = detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(min_face_size, min_face_size))
             for x, y, width, height in faces[:1]:
                 cv2.rectangle(frame, (x, y), (x + width, y + height), (0, 220, 0), 2)
                 if not recorded and challenge.update(x + width / 2, frame.shape[1]):
@@ -44,8 +44,9 @@ def main() -> None:
     parser.add_argument("--name", required=True, help="name to record")
     parser.add_argument("--camera", type=int, default=0, help="camera device index")
     parser.add_argument("--output", type=Path, default=Path("data/attendance.csv"))
+    parser.add_argument("--min-face-size", type=int, default=80, help="minimum detected face size in pixels")
     args = parser.parse_args()
-    run(args.name, args.camera, args.output)
+    run(args.name, args.camera, args.output, args.min_face_size)
 
 
 if __name__ == "__main__":
