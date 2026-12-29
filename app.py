@@ -15,7 +15,7 @@ def run(name: str, camera_index: int = 0, output: Path = Path("data/attendance.c
         raise RuntimeError(f"could not open camera {camera_index}")
 
     detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    challenge = MovementChallenge()
+    challenge = MovementChallenge(threshold=movement_threshold)
     recorded = False
     try:
         while True:
